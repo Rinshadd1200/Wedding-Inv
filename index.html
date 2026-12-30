@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6eddd">
+<meta name="description" content="A wedding invitation for Mohamed Rinshad and Fathima Shabana MP — January 18, 2027.">
+<title>Mohamed Rinshad & Fathima Shabana | Wedding Invitation</title>
+<style>
+:root{--ink:#71431e;--gold:#b58a42;--paper:#fbf5e9;--muted:#8b704f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eee4d2;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea,select{font:inherit}
+.hero{min-height:100svh;display:grid;place-items:center;padding:26px 14px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#fffaf1 0,#e9dcc5 70%,#d7c5a8 100%)}
+.hero:before,.hero:after{content:"";position:absolute;inset:16px;border:1px solid rgba(164,124,58,.55);pointer-events:none}
+.hero:after{inset:23px;border:1px solid rgba(164,124,58,.25)}
+.invite{width:min(100%,510px);position:relative;z-index:1;text-align:center;filter:drop-shadow(0 18px 28px #76572c30);animation:rise 1.2s ease both}
+.art{display:block;width:100%;height:auto;border:1px solid #c9a86d;box-shadow:0 0 0 7px #f8f0e1,0 0 0 8px #c9a86d}
+.open-hint{margin:20px 0 0;color:#80613a;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:#866b48;text-transform:uppercase;white-space:nowrap}
+.section{padding:82px 20px;text-align:center;background:var(--paper)}
+.section:nth-of-type(even){background:#efe3ce}
+.ornament{color:var(--gold);font-size:27px;margin-bottom:14px}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#98794e}
+h1,h2{font-weight:400}
+h2{font-size:clamp(32px,7vw,54px);font-style:italic;margin:15px 0;color:#81501f}
+.names{font-size:clamp(28px,6vw,46px);line-height:1.25;font-style:italic}
+.amp{display:block;font-size:30px;color:var(--gold);margin:4px}
+.date{font-size:22px;letter-spacing:.12em;margin-top:18px}
+.rule{width:110px;height:1px;background:var(--gold);margin:25px auto}
+.copy{max-width:540px;margin:0 auto;color:#80694c;line-height:1.8;font-size:16px}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px auto 0}
+.unit{min-width:72px;padding:14px 10px;border:1px solid #d2b77f;background:#fffaf1}
+.unit strong{display:block;font-size:27px;font-weight:400}
+.unit span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#92764e}
+
+/* Couple Slider (Read-Only for Guests) */
+.gallery-wrap{max-width:680px;margin:28px auto 0}
+.slider-frame{position:relative;border:1px solid #c9a86d;background:#fffaf1;box-shadow:0 0 0 7px #f8f0e1,0 0 0 8px #c9a86d;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+.slider-frame img{width:100%;height:100%;object-fit:cover;display:block;opacity:1;transition:opacity .45s ease}
+.slider-frame img.fading{opacity:.2}
+.slider-empty{padding:32px 20px;color:#8b704f;font-style:italic;font-size:17px;line-height:1.7}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,250,241,.85);background:rgba(113,67,30,.68);color:#fffaf1;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.slider-btn:hover{background:rgba(113,67,30,.9)}
+.slider-btn.prev{left:12px}
+.slider-btn.next{right:12px}
+.slider-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:12px;color:#80613a;letter-spacing:.08em}
+.dots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dot{width:10px;height:10px;padding:0;border:1px solid #a77c39;background:transparent;cursor:pointer}
+.dot.active{background:#a77c39}
+.thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.thumb{width:64px;height:48px;padding:0;border:1px solid #d2b77f;overflow:hidden;cursor:pointer;background:#fffaf1;opacity:.65}
+.thumb.active,.thumb:hover{opacity:1;border-color:#71431e;box-shadow:0 0 0 1px #71431e}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:11px;color:#80613a}
+
+/* Venues, Families & Dress Code */
+.details-grid{max-width:860px;margin:28px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;text-align:left}
+.detail-card{border:1px solid #c9a86d;background:#fffaf1;box-shadow:0 0 0 6px #f8f0e1,0 0 0 7px #c9a86d;padding:24px 22px;display:flex;flex-direction:column}
+.detail-tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#98794e}
+.detail-card h3{margin:8px 0 6px;font-weight:400;font-style:italic;font-size:24px;color:#81501f}
+.detail-time{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#a77c39;margin-bottom:14px}
+.detail-list{list-style:none;margin:0;padding:0;border-top:1px solid #e6d5b5}
+.detail-list li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #e6d5b5;font-size:14px;line-height:1.5}
+.detail-list span{color:#92764e;text-transform:uppercase;font-size:11px;letter-spacing:.1em;flex:0 0 auto}
+.detail-list strong{font-weight:400;color:#71431e;text-align:right}
+.map-link{display:inline-block;margin-top:16px;padding:10px 16px;border:1px solid #a77c39;color:#71431e;text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.map-link:hover{background:#a77c39;color:#fffaf1}
+.dress-box{max-width:860px;margin:28px auto 0;border:1px solid #d2b77f;background:#fffaf1;padding:24px 22px;text-align:center}
+.dress-box h3{margin:0 0 8px;font-weight:400;font-style:italic;font-size:26px;color:#81501f}
+.dress-chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{padding:8px 14px;border:1px solid #c9a86d;background:#fbf5e9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#71431e}
+
+.rsvp{max-width:430px;margin:28px auto 0;text-align:left}
+.rsvp label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 7px;color:#80613a}
+.rsvp input,.rsvp select,.rsvp textarea{width:100%;padding:13px;border:1px solid #d6c29d;background:#fffdf8;color:#624522;border-radius:0;resize:vertical}
+.rsvp button,.share{display:inline-block;border:1px solid #a77c39;background:#a77c39;color:white;padding:14px 24px;letter-spacing:.13em;text-transform:uppercase;font-size:11px;cursor:pointer;margin-top:18px}
+.rsvp button:disabled{opacity:.65;cursor:not-allowed}
+.note{font-size:12px;color:#967d5c;margin-top:12px;line-height:1.6}
+.music-btn{position:fixed;right:16px;bottom:16px;z-index:20;border:1px solid #a77c39;background:rgba(251,245,233,.95);color:#71431e;padding:10px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px rgba(113,67,30,.18)}
+.music-btn.playing{background:#a77c39;color:#fffaf1}
+
+/* Welcome Overlay for Autoplay */
+.enter-overlay{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#fffaf1 0,#e9dcc5 70%,#d7c5a8 100%);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s ease,visibility .6s ease}
+.enter-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.enter-card{max-width:400px;padding:40px 28px;border:1px solid #c9a86d;background:#fbf5e9;box-shadow:0 0 0 7px #f8f0e1,0 0 0 8px #c9a86d,0 20px 40px rgba(113,67,30,.15)}
+.enter-card h1{font-size:clamp(28px,6vw,38px);font-style:italic;color:#81501f;margin:14px 0 8px;line-height:1.2}
+.enter-btn{margin-top:24px;border:1px solid #a77c39;background:#a77c39;color:#fffaf1;padding:14px 28px;letter-spacing:.16em;text-transform:uppercase;font-size:12px;cursor:pointer;transition:background .25s ease}
+.enter-btn:hover{background:#81501f}
+
+footer{text-align:center;padding:30px 15px;background:#e5d5ba;color:#80613a;font-size:11px;letter-spacing:.15em}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}.slider-frame img,.enter-overlay{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="enter-overlay" id="enterOverlay">
+  <div class="enter-card">
+    <div class="kicker">Wedding Invitation</div>
+    <h1>Mohamed Rinshad<br><span class="amp">&amp;</span>Fathima Shabana</h1>
+    <div class="kicker" style="margin-top:12px">January 18, 2027</div>
+    <button class="enter-btn" id="enterBtn" type="button">Open Invitation</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="invite">
+    <img class="art" src="assets/invitation-artwork.png" alt="Ivory and gold Arabian palace arch wedding invitation for Mohamed Rinshad and Fathima Shabana MP, January 18, 2027">
+    <p class="open-hint">· A celebration of love ·</p>
+  </div>
+  <div class="scroll-cue"></div>
+</header>
+
+<main>
+<section class="section">
+  <div class="ornament">❦</div>
+  <div class="kicker">Together with our families</div>
+  <h2>We joyfully invite you</h2>
+  <div class="rule"></div>
+  <div class="names">Mohamed Rinshad <span class="amp">&amp;</span> Fathima Shabana</div>
+  <p class="copy">With grateful hearts, we invite you to join us as we celebrate the beginning of our life together.</p>
+  <div class="rule"></div>
+  <div class="kicker">Save the date</div>
+  <div class="date">MONDAY · JANUARY 18, 2027</div>
+  <div class="countdown" aria-label="Countdown to the wedding">
+    <div class="unit"><strong id="days">—</strong><span>Days</span></div>
+    <div class="unit"><strong id="hours">—</strong><span>Hours</span></div>
+    <div class="unit"><strong id="minutes">—</strong><span>Minutes</span></div>
+    <div class="unit"><strong id="seconds">—</strong><span>Seconds</span></div>
+  </div>
+</section>
+
+<section class="section" id="couple-gallery">
+  <div class="ornament">❀</div>
+  <div class="kicker">Moments together</div>
+  <p class="copy">Moments of Mohamed Rinshad &amp; Fathima Shabana MP</p>
+
+  <div class="gallery-wrap">
+    <div class="slider-frame" id="sliderFrame" aria-live="polite" tabindex="0">
+      <div class="slider-empty" id="sliderEmpty" hidden>
+        Could not load photos from <code>COUPLE_SLIDES/</code>. Check the filenames in <code>COUPLE_SLIDES</code>.
+      </div>
+      <img id="slideImage" alt="Couple photo slide">
+      <button class="slider-btn prev" type="button" id="prevSlide" aria-label="Previous photo" hidden>‹</button>
+      <button class="slider-btn next" type="button" id="nextSlide" aria-label="Next photo" hidden>›</button>
+    </div>
+
+    <div class="slider-meta">
+      <span id="slideCaption">No photos configured</span>
+      <span id="slideCounter">0 / 0</span>
+    </div>
+
+    <div class="dots" id="sliderDots" aria-label="Slide indicators"></div>
+    <div class="thumbs" id="sliderThumbs" aria-label="Photo thumbnails"></div>
+  </div>
+</section>
+
+<section class="section" id="venues-details">
+  <div class="ornament">❖</div>
+  <div class="kicker">Venues, families &amp; attire</div>
+  <h2>Celebration details</h2>
+  <div class="rule"></div>
+  <p class="copy">Join us across both gatherings on Monday, January 18, 2027. Family details and dress code notes are listed below.</p>
+
+  <div class="details-grid">
+    <article class="detail-card">
+      <div class="detail-tag">Venue Detail 1</div>
+      <h3>MM Palace Convention Center</h3>
+      <div class="detail-time">10:00 AM to 2:00 PM</div>
+      <ul class="detail-list">
+        <li><span>Address</span><strong>Kuttippala, Kozhichena Rd</strong></li>
+        <li><span>Father</span><strong>Abdurahiman</strong></li>
+        <li><span>Mother</span><strong>Haseena</strong></li>
+        <li><span>House Location</span><strong>Mathappulakkal House, Chettiyamkinar, Klari PO</strong></li>
+      </ul>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=MM+Palace+Convention+Center+Kuttippala+Kozhichena+Rd" target="_blank" rel="noopener noreferrer">Open Venue 1 in Maps</a>
+    </article>
+
+    <article class="detail-card">
+      <div class="detail-tag">Venue Detail 2</div>
+      <h3>TKH Auditorium</h3>
+      <div class="detail-time">4:00 PM to 9:00 PM</div>
+      <ul class="detail-list">
+        <li><span>Address</span><strong>Kattachira Road, BP</strong></li>
+        <li><span>Father</span><strong>Abdul Rasheed</strong></li>
+        <li><span>Mother</span><strong>Rukkiya</strong></li>
+        <li><span>Home Address</span><strong>Thekke Edivettiyakath</strong></li>
+      </ul>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=TKH+Auditorium+Kattachira+Road+BP" target="_blank" rel="noopener noreferrer">Open Venue 2 in Maps</a>
+    </article>
+  </div>
+
+  <div class="dress-box">
+    <div class="kicker">Dress Code</div>
+    <h3>Modest Festive &amp; Traditional</h3>
+    <p class="copy">We kindly request guests to wear modest, comfortable celebration attire—ethnic wear, sarees, salwar suits, kurtas, or formal suits—in warm ivory, cream, gold, pastel, or earthy tones.</p>
+    <div class="dress-chips" aria-label="Suggested attire and palette">
+      <span class="chip">Traditional / Ethnic</span>
+      <span class="chip">Formal Attire</span>
+      <span class="chip">Ivory &amp; Gold Palette</span>
+      <span class="chip">Modest &amp; Comfortable</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="ornament">✧</div>
+  <div class="kicker">Your presence is our present</div>
+  <h2>Kindly RSVP</h2>
+  <p class="copy">Please let us know if you will be joining us. We look forward to celebrating this special day with you.</p>
+  <form class="rsvp" id="rsvpForm">
+    <label for="guest">Your name</label>
+    <input id="guest" name="guest" autocomplete="name" placeholder="Enter your name" required>
+    <label for="attendance">Will you be attending?</label>
+    <select id="attendance" name="attendance" required>
+      <option value="">Please select</option>
+      <option>Joyfully accepts</option>
+      <option>Regretfully declines</option>
+    </select>
+    <label for="comments">Comments or wishes (optional)</label>
+    <textarea id="comments" name="comments" rows="3" placeholder="Leave a wish or a prayer for the couple"></textarea>
+    <button type="submit">Confirm response</button>
+    <p class="note" id="response" role="status"></p>
+  </form>
+</section>
+</main>
+<audio id="bgMusic" src="assets/wedding-song.mp3" loop preload="metadata"></audio>
+<button class="music-btn" id="musicToggle" type="button" aria-pressed="false" aria-label="Play wedding music">
+  ♪ Play music
+</button>
+<footer>WITH LOVE · MOHAMED RINSHAD &amp; FATHIMA SHABANA</footer>
+<script>
+const target = new Date('2027-01-18T00:00:00');
+function tick(){
+  let diff=Math.max(0,target-new Date());
+  const vals={days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)};
+  for(const [id,val] of Object.entries(vals)) document.getElementById(id).textContent=String(val).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwFM521FQMZz-6v0IxIXppia-BTqdOCldRdx_ppOOo8mxSxwE8PoJRqV9yawrzdOsc4fg/exec';
+const rsvpForm = document.getElementById('rsvpForm');
+const responseEl = document.getElementById('response');
+const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+
+rsvpForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const guest = document.getElementById('guest').value.trim();
+  const attendance = document.getElementById('attendance').value;
+  const comments = document.getElementById('comments').value.trim();
+
+  submitBtn.disabled = true;
+  responseEl.textContent = 'Sending your RSVP...';
+
+  try {
+    // text/plain avoids a CORS preflight block with Apps Script web apps.
+    await fetch(RSVP_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ guest, attendance, comments })
+    });
+
+    responseEl.textContent = `Thank you, ${guest}. Your response (“${attendance}”) has been recorded.`;
+    rsvpForm.reset();
+  } catch (_err) {
+    responseEl.textContent = 'Could not send your RSVP right now. Please try again.';
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+// Replace these filenames with the exact files inside your COUPLE_SLIDES/ folder.
+const COUPLE_SLIDES = [
+  { src: 'COUPLE_SLIDES/1.jpeg', caption: 'Moments together' },
+  { src: 'COUPLE_SLIDES/2.jpeg', caption: 'Engagement evening' },
+  //{ src: 'COUPLE_SLIDES/photo3.jpg', caption: 'Counting down to January 18, 2027' },
+];
+
+const SLIDE_INTERVAL_MS = 4000;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sliderFrame = document.getElementById('sliderFrame');
+const sliderEmpty = document.getElementById('sliderEmpty');
+const slideImage = document.getElementById('slideImage');
+const prevBtn = document.getElementById('prevSlide');
+const nextBtn = document.getElementById('nextSlide');
+const slideCaption = document.getElementById('slideCaption');
+const slideCounter = document.getElementById('slideCounter');
+const dotsWrap = document.getElementById('sliderDots');
+const thumbsWrap = document.getElementById('sliderThumbs');
+
+const slides = COUPLE_SLIDES.filter(item => item && item.src);
+let currentIndex = 0;
+let timerId = null;
+let transitionTimerId = null;
+let isInitialized = false;
+
+function stopTimer(){
+  if(timerId){
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function startTimer(){
+  stopTimer();
+  if(slides.length > 1 && !prefersReducedMotion){
+    timerId = setInterval(() => goToSlide(currentIndex + 1, true), SLIDE_INTERVAL_MS);
+  }
+}
+
+function syncIndicators(){
+  dotsWrap.querySelectorAll('.dot').forEach((dot, idx) => {
+    const active = idx === currentIndex;
+    dot.classList.toggle('active', active);
+    dot.setAttribute('aria-pressed', String(active));
+  });
+  thumbsWrap.querySelectorAll('.thumb').forEach((thumb, idx) => {
+    const active = idx === currentIndex;
+    thumb.classList.toggle('active', active);
+    thumb.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function buildIndicators(){
+  dotsWrap.innerHTML = '';
+  thumbsWrap.innerHTML = '';
+
+  slides.forEach((item, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', `Go to photo ${idx + 1}`);
+    dot.addEventListener('click', () => {
+      goToSlide(idx, false);
+      startTimer();
+    });
+    dotsWrap.appendChild(dot);
+
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'thumb';
+    thumb.setAttribute('aria-label', `View photo ${idx + 1}: ${item.caption}`);
+
+    const thumbImg = document.createElement('img');
+    thumbImg.src = item.src;
+    thumbImg.alt = item.caption;
+    thumbImg.loading = 'lazy';
+    thumbImg.addEventListener('error', () => {
+      thumb.innerHTML = `<span class="thumb-fallback">#${idx + 1}</span>`;
+    });
+
+    thumb.appendChild(thumbImg);
+    thumb.addEventListener('click', () => {
+      goToSlide(idx, false);
+      startTimer();
+    });
+    thumbsWrap.appendChild(thumb);
+  });
+
+  syncIndicators();
+}
+
+function applySlideContent(index){
+  const item = slides[index];
+  sliderEmpty.hidden = true;
+  slideImage.hidden = false;
+  slideImage.src = item.src;
+  slideImage.alt = item.caption || `Couple photo ${index + 1}`;
+  slideCaption.textContent = item.caption || `Photo ${index + 1}`;
+  slideCounter.textContent = `${index + 1} / ${slides.length}`;
+  syncIndicators();
+}
+
+function goToSlide(index, isAuto = false){
+  if(!slides.length) return;
+  currentIndex = ((index % slides.length) + slides.length) % slides.length;
+
+  if(prefersReducedMotion || !isInitialized){
+    applySlideContent(currentIndex);
+    isInitialized = true;
+    return;
+  }
+
+  clearTimeout(transitionTimerId);
+  slideImage.classList.add('fading');
+  transitionTimerId = setTimeout(() => {
+    applySlideContent(currentIndex);
+    slideImage.classList.remove('fading');
+  }, 180);
+
+  if(!isAuto) startTimer();
+}
+
+prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1, false));
+nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1, false));
+
+sliderFrame.addEventListener('keydown', e => {
+  if(e.key === 'ArrowLeft') goToSlide(currentIndex - 1, false);
+  if(e.key === 'ArrowRight') goToSlide(currentIndex + 1, false);
+});
+
+sliderFrame.addEventListener('mouseenter', stopTimer);
+sliderFrame.addEventListener('mouseleave', startTimer);
+sliderFrame.addEventListener('focusin', stopTimer);
+sliderFrame.addEventListener('focusout', startTimer);
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) stopTimer();
+  else startTimer();
+});
+
+slideImage.addEventListener('error', () => {
+  sliderEmpty.hidden = false;
+  sliderEmpty.innerHTML = `Could not load <code>${slideImage.getAttribute('src')}</code>. Check the filename in <code>COUPLE_SLIDES</code>.`;
+});
+
+slideImage.addEventListener('load', () => {
+  sliderEmpty.hidden = true;
+});
+
+if(slides.length){
+  const hasMultiple = slides.length > 1;
+  prevBtn.hidden = !hasMultiple;
+  nextBtn.hidden = !hasMultiple;
+  buildIndicators();
+  goToSlide(0, false);
+  startTimer();
+}else{
+  sliderEmpty.hidden = false;
+  slideImage.hidden = true;
+}
+
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+const enterOverlay = document.getElementById('enterOverlay');
+const enterBtn = document.getElementById('enterBtn');
+
+function syncMusicUi(isPlaying){
+  musicToggle.classList.toggle('playing', isPlaying);
+  musicToggle.setAttribute('aria-pressed', String(isPlaying));
+  musicToggle.textContent = isPlaying ? '❚❚ Pause music' : '♪ Play music';
+}
+
+async function playMusic(){
+  try{
+    await bgMusic.play();
+    syncMusicUi(true);
+    return true;
+  }catch(_err){
+    syncMusicUi(false);
+    return false;
+  }
+}
+
+enterBtn.addEventListener('click', async () => {
+  enterOverlay.classList.add('hidden');
+  bgMusic.dataset.userPaused = '';
+  await playMusic();
+});
+
+musicToggle.addEventListener('click', async () => {
+  if(bgMusic.paused){
+    bgMusic.dataset.userPaused = '';
+    await playMusic();
+  }else{
+    bgMusic.dataset.userPaused = '1';
+    bgMusic.pause();
+    syncMusicUi(false);
+  }
+});
+</script>
+</body>
+</html>
